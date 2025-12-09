@@ -9,7 +9,7 @@ import org.junit.runner.RunWith;
         (features = "src/test/java/features",
         glue = "stepDefination",
         plugin = {"pretty","html:target/cucumber-html-report","json:cucumber.json"},
-        tags = "@MP"
+        tags = "@Test"
 )
 
         public class TestRunner {

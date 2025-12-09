@@ -3,11 +3,11 @@
     "line": 1,
     "elements": [
       {
-        "start_timestamp": "2025-04-14T03:38:00.038Z",
+        "start_timestamp": "2025-05-23T02:58:49.060Z",
         "before": [
           {
             "result": {
-              "duration": 8030943500,
+              "duration": 8764756900,
               "status": "passed"
             },
             "match": {
@@ -15,14 +15,14 @@
             }
           }
         ],
-        "line": 12,
+        "line": 4,
         "name": "Search company with filter",
         "description": "",
-        "id": "mp-search-company;search-company-with-filter;;2",
+        "id": "mp-search-mutliple-company-using-data-table;search-company-with-filter",
         "after": [
           {
             "result": {
-              "duration": 318802100,
+              "duration": 298953000,
               "status": "passed"
             },
             "match": {
@@ -31,11 +31,11 @@
           }
         ],
         "type": "scenario",
-        "keyword": "Scenario Outline",
+        "keyword": "Scenario",
         "steps": [
           {
             "result": {
-              "duration": 473200,
+              "duration": 329100,
               "status": "passed"
             },
             "line": 5,
@@ -47,15 +47,15 @@
           },
           {
             "result": {
-              "duration": 4947437600,
+              "duration": 677581200,
               "status": "passed"
             },
             "line": 6,
-            "name": "User logged in to marketplace with \"asitestd@outlook.com\" user",
+            "name": "User logged in to marketplace with \"\u003cBuyer\u003e\" user",
             "match": {
               "arguments": [
                 {
-                  "val": "\"asitestd@outlook.com\"",
+                  "val": "\"\u003cBuyer\u003e\"",
                   "offset": 35
                 }
               ],
@@ -65,23 +65,37 @@
           },
           {
             "result": {
-              "duration": 63400,
-              "status": "passed"
+              "error_message": "java.lang.ClassCastException: class java.util.Collections$UnmodifiableRandomAccessList cannot be cast to class java.util.Map (java.util.Collections$UnmodifiableRandomAccessList and java.util.Map are in module java.base of loader \u0027bootstrap\u0027)\r\n\tat stepDefination.stepDefination.user_different_company(stepDefination.java:35)\r\n\tat ✽.User search the company and validate following orgs(file:src/test/java/features/test.feature:7)\r\n",
+              "duration": 3211700,
+              "status": "failed"
             },
             "line": 7,
-            "name": "User search the company and validate it",
+            "name": "User search the company and validate following orgs",
             "match": {
-              "location": "stepDefination.user_search_the_company_and_validate_it()"
+              "location": "stepDefination.user_different_company(DataTable)"
             },
+            "rows": [
+              {
+                "cells": [
+                  "Vendor",
+                  "JB Industries"
+                ]
+              },
+              {
+                "cells": [
+                  "Buyer",
+                  "Asite STD"
+                ]
+              }
+            ],
             "keyword": "Then "
           },
           {
             "result": {
-              "error_message": "org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element located by By.cssSelector: [id\u003d\u0027dropdownBasic2\u0027] [class\u003d\u0027user-details\u0027] (tried for 2 second(s) with 500 milliseconds interval)\nBuild info: version: \u00274.14.1\u0027, revision: \u002703f8ede370\u0027\nSystem info: os.name: \u0027Windows 11\u0027, os.arch: \u0027amd64\u0027, os.version: \u002710.0\u0027, java.version: \u002711.0.17\u0027\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 135.0.7049.85, chrome: {chromedriverVersion: 135.0.7049.84 (6c019e560019..., userDataDir: C:\\Users\\Ubale\\AppData\\Loca...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:51231}, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:51231/devtoo..., se:cdpVersion: 135.0.7049.85, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: bde184fc4f5d7664c3cba937881e6c3b\r\n\tat org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)\r\n\tat org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:230)\r\n\tat utility.Common.waitUntilElementLocated(Common.java:18)\r\n\tat TestScripts.marketPlaceTestScripts.logoutFormMarketplace(marketPlaceTestScripts.java:18)\r\n\tat stepDefination.stepDefination.logout_form_marketplace(stepDefination.java:27)\r\n\tat ✽.Logout form marketplace(file:src/test/java/features/MP_SearchCompany.feature:8)\r\n",
-              "duration": 2176651100,
-              "status": "failed"
+              "duration": 14200,
+              "status": "skipped"
             },
-            "line": 8,
+            "line": 10,
             "name": "Logout form marketplace",
             "match": {
               "location": "stepDefination.logout_form_marketplace()"
@@ -91,16 +105,16 @@
         ],
         "tags": [
           {
-            "name": "@MP"
+            "name": "@Test"
           }
         ]
       }
     ],
-    "name": "MP Search Company",
+    "name": "MP Search Mutliple Company using Data Table",
     "description": "",
-    "id": "mp-search-company",
+    "id": "mp-search-mutliple-company-using-data-table",
     "keyword": "Feature",
-    "uri": "file:src/test/java/features/MP_SearchCompany.feature",
+    "uri": "file:src/test/java/features/test.feature",
     "tags": []
   }
 ]

@@ -1,7 +1,7 @@
 package stepDefination;
 
-import TestScripts.marketPlaceTestScripts;
 import cucumber.api.java.en.*;
+import io.cucumber.datatable.*;
 
 import static TestScripts.marketPlaceTestScripts.loginInMarketplace;
 import static TestScripts.marketPlaceTestScripts.logoutFormMarketplace;
@@ -14,7 +14,7 @@ public class stepDefination {
 
     }
     @Given("User logged in to marketplace with {string} user")
-    public void user_logged_in_to_marketplace_with_user(String user)throws InterruptedException {
+    public void user_logged_in_to_marketplace_with_user(String user) {
         loginInMarketplace(user);
     }
 
@@ -23,8 +23,14 @@ public class stepDefination {
 
     }
     @Then("Logout form marketplace")
-    public void logout_form_marketplace() throws InterruptedException {
+    public void logout_form_marketplace() {
         logoutFormMarketplace();
+    }
+
+    @Given("User search the company and validate following orgs")
+    public void user_different_company(DataTable datatable) {
+//        System.out.println(map.get("Vendor"));
+//        System.out.println(map.get("Buyer"));
     }
 
 }
