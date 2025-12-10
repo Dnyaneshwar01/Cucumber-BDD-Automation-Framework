@@ -1,11 +1,11 @@
-package TestScripts;
+package testScripts;
 
 import org.junit.rules.Timeout;
 import pagesobjects.PageObjectForMP;
 import utility.Common;
 import utility.TestBase;
 
-public class marketPlaceTestScripts extends TestBase{
+public class MarketPlaceTestScripts extends TestBase{
 
  static Common common = new Common();
 
@@ -13,7 +13,7 @@ public class marketPlaceTestScripts extends TestBase{
   Timeout.seconds(10);
   driver.findElement(PageObjectForMP.btn_MarketplaceLogin).click();
   driver.findElement(PageObjectForMP.txt_MarketplaceLoginEmail).sendKeys(getProperty("username"));
-  driver.findElement(PageObjectForMP.txt_MarketplacePassword).sendKeys(getProperty("password"));
+  driver.findElement(PageObjectForMP.txt_MarketplacePassword).sendKeys("Buyer@12345");
   driver.findElement(PageObjectForMP.txt_MarketplaceLoginButton).click();
  }
  public static void logoutFormMarketplace() {

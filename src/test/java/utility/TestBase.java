@@ -16,7 +16,7 @@ public class TestBase {
     public static Properties prop;
 
     public WebDriver setupBrowser(String url, String browser) {
-        System.out.println("========================================DN===================");
+        System.out.println("===========================Luanching Browser===================");
         options = new ChromeOptions();
         options.addArguments("--ignore-certificate-errors");
         options.addArguments("--disable-popup-blocking");

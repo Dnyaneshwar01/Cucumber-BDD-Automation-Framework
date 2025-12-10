@@ -3,10 +3,10 @@ package stepDefination;
 import cucumber.api.java.en.*;
 import io.cucumber.datatable.*;
 
-import static TestScripts.marketPlaceTestScripts.loginInMarketplace;
-import static TestScripts.marketPlaceTestScripts.logoutFormMarketplace;
+import static testScripts.MarketPlaceTestScripts.loginInMarketplace;
+import static testScripts.MarketPlaceTestScripts.logoutFormMarketplace;
 
-public class stepDefination {
+public class StepDefination {
 
     @Given("Setup the browser")
     public void setup_the_browser() {

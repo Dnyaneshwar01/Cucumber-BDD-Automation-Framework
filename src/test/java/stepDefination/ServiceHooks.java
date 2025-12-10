@@ -3,11 +3,14 @@ package stepDefination;
 
 import cucumber.api.java.After;
 import cucumber.api.java.Before;
+import org.apache.log4j.Hierarchy;
+import org.apache.log4j.Logger;
 import utility.TestBase;
 
 public class ServiceHooks {
     TestBase testBase;
-    //Logger log = LoggerHelper.getLogger(ServiceHooks.class);
+    private Hierarchy LoggerHelper;
+    Logger log = LoggerHelper.getLogger(String.valueOf(ServiceHooks.class));
 
     @Before
     public void initializeTest() {

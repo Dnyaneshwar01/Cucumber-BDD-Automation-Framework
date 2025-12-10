@@ -1,4 +1,4 @@
-package TestRunner;
+package testRunner;
 
 import cucumber.api.CucumberOptions;
 import cucumber.api.junit.Cucumber;
