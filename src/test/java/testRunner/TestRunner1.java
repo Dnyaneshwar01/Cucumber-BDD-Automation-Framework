@@ -14,10 +14,11 @@ import java.util.List;
 @RunWith(Cucumber.class)
 @CucumberOptions(
         features = "src/test/java/features",
-        glue = "stepDefination/AmazonSteps.java",
-        plugin = {"pretty","json:target/cucumber-report/cucumber.json"},
+        glue = {"stepDefination","utility"},
+        plugin = {"json:target/cucumber-report/cucumber.json"},
         tags = "@P1Test",
         dryRun = false,
+        publish = false,
         monochrome = true)
 
 public class TestRunner1 {
@@ -27,10 +28,9 @@ public class TestRunner1 {
 
         File reportOutputDirectory = new File("target/masterthought-report");
 
-        List<String> jsonFiles = Collections.singletonList("target/cucumber-reports/cucumber.json");
+        List<String> jsonFiles = Collections.singletonList("target/cucumber-report/cucumber.json");
         Configuration config= new Configuration(reportOutputDirectory,"BDD Automation Framework");
 
-        config.setBuildNumber("1");
         config.addClassifications("Platform", "Windows");
         config.addClassifications("Browser", "Chrome");
         config.addClassifications("Environment","QA");

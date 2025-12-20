@@ -9,14 +9,13 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 public class DriverFactory {
 
     static Logger logger = LoggerUtility.getLogger(DriverFactory.class);
-
     private static ThreadLocal<WebDriver> tlDriver = new ThreadLocal<>();
 
     public static WebDriver init_driver(String browser) {
 
         logger.info("Browser value is: " + browser);
 
-        if(browser.equalsIgnoreCase("Chrome")) {
+        if(browser.equalsIgnoreCase("chrome")) {
             tlDriver.set(new ChromeDriver());
         } else if (browser.equalsIgnoreCase("Firefox")) {
             tlDriver.set(new FirefoxDriver());
