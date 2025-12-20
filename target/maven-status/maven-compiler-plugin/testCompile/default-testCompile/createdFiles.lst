@@ -1,7 +1,0 @@
-utility\TestBase.class
-stepDefination\stepDefination.class
-TestRunner\TestRunner.class
-pagesobjects\PageObjectForMP.class
-stepDefination\ServiceHooks.class
-TestScripts\marketPlaceTestScripts.class
-utility\Common.class
