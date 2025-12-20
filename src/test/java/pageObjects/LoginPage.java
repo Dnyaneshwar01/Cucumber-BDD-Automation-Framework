@@ -1,24 +1,21 @@
 package pageObjects;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
 import utility.TestBaseLibrary;
 
 public class LoginPage extends TestBaseLibrary {
 
-//    private WebDriver driver;
-//    public LoginPage(WebDriver driver) {
-//        this.driver = driver;
-//    }
-
-    private final By emailField = By.id("ap_email");
-    private final By continueButton = By.id("continue");
-    private final By passwordField = By.id("ap_password");
-    private final By signInButton = By.id("signInSubmit");
+    private final By txt_email       = By.cssSelector("input[id='ap_email_login']");
+    private final By btn_continue    = By.cssSelector("span[id='continue']");
+    private final By txt_password    = By.cssSelector("input[id='ap_password']");
+    private final By btn_signIn      = By.cssSelector("input[id='signInSubmit']");
 
 
     public void login(String username, String password) {
-
-}
+        enterText(txt_email, username);
+        click(btn_continue);
+        enterText(txt_password, password);
+        click(btn_signIn);
+    }
 
 }
