@@ -6,9 +6,8 @@ It supports:
 
 - **Behavior-Driven Development (BDD)** with Cucumber for clear, readable test scenarios  
 - **Data-Driven Testing** for running tests with multiple data sets  
-- **Cross-Browser Execution** on LambdaTest (or local browsers)  
+- **Cross-Browser Execution** on local browsers
 - **Parallel Test Execution** to reduce execution time  
-- **CI/CD Integration** with GitHub Actions  
 
 ## Author
 **Dnyaneshwar Ubale**  
