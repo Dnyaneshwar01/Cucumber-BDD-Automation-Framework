@@ -1,4 +1,14 @@
-# Test Automation Framework (Java 21, Cucumber, Parallel Execution)
+# Cucumber BDD Test Automation Framework
+
+This is a **Test Automation Framework** built with **Java 21, Selenium WebDriver, Cucumber BDD, and TestNG**.  
+
+It supports:
+
+- **Behavior-Driven Development (BDD)** with Cucumber for clear, readable test scenarios  
+- **Data-Driven Testing** for running tests with multiple data sets  
+- **Cross-Browser Execution** on LambdaTest (or local browsers)  
+- **Parallel Test Execution** to reduce execution time  
+- **CI/CD Integration** with GitHub Actions  
 
 ## Author
 **Dnyaneshwar Ubale**  
