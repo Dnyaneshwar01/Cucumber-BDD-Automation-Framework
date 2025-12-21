@@ -4,12 +4,21 @@ import io.cucumber.java.en.*;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import static utility.ConfigReader.*;
+import static utility.ConfigReader.getProperty;
 
+import pageObjects.CartPage;
+import pageObjects.CheckoutPage;
+import pageObjects.HomePage;
+import pageObjects.LoginPage;
 import utility.DriverFactory;
 
 public class AmazonSteps {
 
     public WebDriver driver = DriverFactory.getDriver();
+    HomePage homePage = new HomePage();
+    LoginPage loginPage = new LoginPage();
+    CartPage cartPage = new CartPage();
+    CheckoutPage checkoutPage = new CheckoutPage();
 
     @Given("I navigate to Amazon application")
     public void i_navigate_to_amazon_application() {
@@ -18,32 +27,33 @@ public class AmazonSteps {
 
     @And("I am on the Amazon home page")
     public void i_am_on_the_amazon_home_page() {
-        // Assert home page title or logo
+        Assert.assertTrue("User is on amazon home page",homePage.isUserLoggedIn());
     }
 
     @When("I click on Sign In")
     public void i_click_on_sign_in() {
-        // click sign-in link
+        homePage.clickSignIn();
     }
 
     @Then("I should see the Sign In page")
     public void i_should_see_the_sign_in_page() {
-        // validate sign-in page
+        Assert.assertTrue("signIn button not display",loginPage.signInButtomDisplay());
     }
 
     @And("I login with valid credentials")
     public void i_login_with_valid_credentials() {
-        // enter username & password
+        loginPage.login(getProperty("username"), getProperty("password"));
     }
 
     @Then("I should be logged in successfully")
     public void i_should_be_logged_in_successfully() {
-        // validate successful login
+        Assert.assertTrue("User has successfully login",homePage.isUserLoggedIn());
     }
 
     @And("I clear cart items if any")
     public void i_clear_cart_items_if_any() {
-        // open cart and remove items if present
+       cartPage.openCart();
+       cartPage.removeItem();
     }
 
     @When("I navigate to Electronics > Headphones")
@@ -93,7 +103,7 @@ public class AmazonSteps {
 
     @And("I sign out")
     public void i_sign_out() {
-        // sign out from account
+        checkoutPage.signOut();
     }
 
     @Then("I should be logged out and redirected to the Sign In page")

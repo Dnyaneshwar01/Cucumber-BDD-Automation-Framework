@@ -124,7 +124,7 @@ public class TestBaseLibrary {
         try {
             return !getDriver().findElements(locator).isEmpty() && getDriver().findElement(locator).isDisplayed();
         } catch (Exception e) {
-            logger.warn("Element not displayed: {}", locator);
+            logger.warn("Element not displayed:", locator);
             return false;
         }
     }

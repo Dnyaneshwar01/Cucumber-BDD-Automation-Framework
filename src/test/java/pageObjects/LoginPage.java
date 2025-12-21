@@ -18,4 +18,8 @@ public class LoginPage extends TestBaseLibrary {
         click(btn_signIn);
     }
 
+    public boolean signInButtomDisplay() {
+        return isElementDisplayed(txt_email);
+    }
+
 }

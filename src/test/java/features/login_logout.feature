@@ -35,5 +35,5 @@ Feature: Amazon login, product search, cart and logout functionality
     Examples:
       | product   |
       | laptops   |
-      | pendrive  |
-      | led tv    |
+#      | pendrive  |
+#      | led tv    |

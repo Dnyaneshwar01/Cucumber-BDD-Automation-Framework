@@ -5,17 +5,19 @@ import utility.TestBaseLibrary;
 
 public class CartPage extends TestBaseLibrary {
 
-    private By cartIcon = By.id("nav-cart");
-    private By deleteButton = By.xpath("//input[@value='Delete']");
-    private By quantityDropdown = By.name("quantity");
-    private By proceedToCheckoutBtn = By.name("proceedToRetailCheckout");
+    private final By cartIcon             = By.cssSelector("a[id='nav-cart']");
+    private final By deleteButton         = By.xpath("//input[@value='Delete']");
+    private final By quantityDropdown     = By.name("quantity");
+    private final By proceedToCheckoutBtn = By.name("proceedToRetailCheckout");
 
     public void openCart() {
         click(cartIcon);
     }
 
     public void removeItem() {
-        click(deleteButton);
+        if(isElementDisplayed(deleteButton)){
+            click(deleteButton);
+        }
     }
 
     public void updateQuantityToOne() {

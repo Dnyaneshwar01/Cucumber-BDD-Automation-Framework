@@ -15,7 +15,6 @@ public class SearchResultsPage extends TestBaseLibrary {
     }
 
     public void openFirstProduct() {
-
         getDriver().findElements(productResults).get(0).click();
     }
 

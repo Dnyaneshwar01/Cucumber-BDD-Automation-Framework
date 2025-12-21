@@ -18,7 +18,8 @@ public class Hooks {
     @Before
     public void setUp() {
         String browser = ConfigReader.getProperty("browser");
-        DriverFactory.init_driver(browser);
+        boolean isheadless = Boolean.parseBoolean(ConfigReader.getProperty("headless"));
+        DriverFactory.init_driver(browser, isheadless);
         logger.info("Driver initialized");
     }
 
