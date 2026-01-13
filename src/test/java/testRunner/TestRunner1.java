@@ -15,13 +15,10 @@ import java.util.List;
 @RunWith(Cucumber.class)
 @CucumberOptions(
         features = "src/test/java/features",
-        glue = {"stepDefination","utility"},
-        plugin = {"json:target/cucumber-report/cucumber.json",
-                "rerun:target/failedrerun.txt",
+        glue = {"stepDefination", "utility"},
+        plugin = {"json:target/cucumber-report/cucumber.json", "rerun:target/failedrerun.txt",
                 "timeline:target/test-out-thread/"},
-        tags = "@P1Test",
-        dryRun = false,
-        publish = false,
+        tags = "@P1Test", dryRun = false,
         monochrome = true)
 
 public class TestRunner1 {
@@ -31,7 +28,7 @@ public class TestRunner1 {
 
         File reportOutputDirectory = new File("target/masterthought-report");
 
-        List<String> jsonFiles = Collections.singletonList("target/cucumber-report/cucumber.json");
+        List<String> jsonFiles = List.of("target/cucumber-report/cucumber.json");
         Configuration config= new Configuration(reportOutputDirectory,"BDD Automation Framework");
 
         config.addClassifications("Platform", getProperty("platform"));
